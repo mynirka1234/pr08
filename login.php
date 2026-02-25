@@ -83,14 +83,15 @@
 					contentType : false, 
 					// функция успешного ответа сервера
 					success: function (_data) {
-						console.log("Авторизация прошла успешно, id: " +_data);
+						_data = _data.trim();
+						console.log("Авторизация прошла успешно, id: " + _data);
 						if(_data == "") {
 							loading.style.display = "none";
 							button.className = "button";
 							alert("Логин или пароль не верный.");
 						} else {
 							localStorage.setItem("token", _data);
-							location.reload();
+							window.location.href = "mail.php";
 							loading.style.display = "none";
 							button.className = "button";
 						}
